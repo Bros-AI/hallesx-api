@@ -84,7 +84,7 @@ curl -s https://hallesx.com/api/v1/index
 ```
 
 ```json
-{ "value": 105.57, "change24h": 0.4, "history": [100, 100.2, "…", 105.57] }
+{ "value": 105.57, "change24h": -0.3, "history": [100, 100.75, "…", 105.57] }
 ```
 
 | Champ | Type | Sens |
