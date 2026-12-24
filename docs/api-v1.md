@@ -36,7 +36,7 @@ Lisez cette section avant d'utiliser les champs `price`.
 |---|---|
 | `officiel` | la dernière séance de la série de référence date de moins de 21 jours |
 | `ancien` | la série existe mais son dernier relevé est plus ancien (produit hors saison, relevé interrompu) : le prix est le dernier connu, à citer avec sa date (`session_date`) |
-| `indicatif` | aucune série officielle ne correspond au produit : `price`, `quote` et `candles` sont des valeurs calculées par HallesX, sans relevé. Ce ne sont pas des cotations ; ne les présentez pas comme des prix de marché |
+| `indicatif` | aucune série officielle ne correspond au produit : `price`, `quote` et `candles` valent `null`. N'inventez pas de prix |
 
 **Relevés par marché (`markets` de `/products/{slug}`).** Pour chaque marché français de gros qui a coté le produit dans les 21 derniers jours, HallesX donne le libellé qu'il juge le plus proche du produit. Ce libellé peut porter une autre origine, une autre catégorie, un autre calibre ou un autre emballage que la série de référence : lisez `label` et comparez ce qui est comparable.
 
@@ -107,8 +107,8 @@ curl -s https://hallesx.com/api/v1/products
     "price": 2.5, "change24h": -7.4, "change7d": -7.4, "price_status": "officiel", "session_date": "10/12/2026" },
   { "slug": "tomate-coeur-de-boeuf", "symbol": "TCB", "name": "Tomate Cœur de Bœuf", "category": "legumes", "unit": "kg", "grade": "Extra",
     "price": 1.8, "change24h": -25, "change7d": -59.1, "price_status": "ancien", "session_date": "29/10/2026" },
-  { "slug": "shiitake-frais", "symbol": "SHI", "name": "Shiitaké frais", "category": "champignons", "unit": "kg", "grade": "Extra",
-    "price": 14.84, "change24h": 1, "change7d": -5.2, "price_status": "indicatif", "session_date": null },
+  { "slug": "piment-doux-des-landes", "symbol": "PIM", "name": "Piment doux des Landes", "category": "legumes", "unit": "barquette", "grade": "Catégorie I",
+    "price": null, "change24h": null, "change7d": null, "price_status": "indicatif", "session_date": null },
   "…"
 ]
 ```
@@ -195,7 +195,7 @@ curl -s https://hallesx.com/api/v1/products/poireau
 | `change7d` | number | évolution en % par rapport au 7e point précédent |
 | `change30d` | number | évolution en % par rapport au 30e point précédent |
 | `high30`, `low30` | number | plus haut et plus bas des 30 derniers points |
-| `history` | number[] | 90 points, du plus ancien au plus récent. Pour une série officielle : les 90 derniers prix moyens de séance (si la série en compte moins, le premier est répété au début). Pour un produit `indicatif` : série calculée par HallesX |
+| `history` | number[] | 90 points, du plus ancien au plus récent. Pour une série officielle : les 90 derniers prix moyens de séance (si la série en compte moins, le premier est répété au début). Un produit `indicatif` n'a pas de `quote` (`null`) |
 | `spark` | number[] | les 30 derniers points de `history` |
 
 Les points de `history` sont des séances, pas des jours : selon le marché et la période, deux points peuvent être séparés d'un jour ou d'une semaine.
@@ -214,7 +214,7 @@ Les points de `history` sont des séances, pas des jours : selon le marché et l
 
 | Champ | Type | Sens |
 |---|---|---|
-| `source` | string | `rnm` : série officielle ; `sim` : produit `indicatif`, historique calculé par HallesX |
+| `source` | string | `rnm` : série officielle. Un produit `indicatif` n'a pas de `candles` (`null`) |
 | `marketName` | string | marché de la série (absent si `sim`) |
 | `label` | string | libellé de la série (absent si `sim`) |
 | `candles` | object[] | un point par séance, du plus ancien au plus récent, depuis le premier relevé conservé (2018 pour les séries les plus longues) |
@@ -227,18 +227,21 @@ Les points de `history` sont des séances, pas des jours : selon le marché et l
 Exemple d'un produit sans série officielle :
 
 ```sh
-curl -s https://hallesx.com/api/v1/products/shiitake-frais
+curl -s https://hallesx.com/api/v1/products/piment-doux-des-landes
 ```
 
 ```json
 {
-  "product": { "slug": "shiitake-frais", "symbol": "SHI", "name": "Shiitaké frais", "category": "champignons", "unit": "kg", "seasons": ["printemps", "ete", "automne", "hiver"] },
+  "product": { "slug": "piment-doux-des-landes", "symbol": "PIM", "name": "Piment doux des Landes", "category": "legumes", "unit": "barquette", "seasons": ["ete"] },
   "price_status": "indicatif",
   "session_date": null,
   "reference": null,
-  "quote": { "slug": "shiitake-frais", "price": 14.84, "change24h": 1, "change7d": -5.2, "change30d": 9.9, "high30": 16.83, "low30": 13.79, "history": ["…"], "spark": ["…"] },
+  "price_basis": null,
+  "quote": null,
   "markets": [],
-  "candles": { "source": "sim", "candles": [{ "t": "J-58", "o": 16.6, "h": 17.1, "l": 15.77, "c": 16.26 }, "…"] }
+  "candles": null,
+  "outlook": null,
+  "retail": null
 }
 ```
 
@@ -509,7 +512,7 @@ curl -s "https://hallesx.com/api/v1/graph?node=product:poireau"
 
 ## Limites d'usage
 
-Le code de l'API REST n'applique pas de quota chiffré à ce jour. Mettez vos résultats en cache, préférez `/products` (tout le catalogue en un appel) à une boucle sur `/products/{slug}`, et espacez vos appels. Les prix ne changent qu'à la publication de nouvelles séances.
+L'API REST accepte 120 requêtes par minute et par adresse ; au-delà, HTTP 429 avec `{"error":"rate_limited","retry_after_seconds":60}`. Mettez vos résultats en cache, préférez `/products` (tout le catalogue en un appel) à une boucle sur `/products/{slug}`, et espacez vos appels. Les prix ne changent qu'à la publication de nouvelles séances.
 
 ## Limites connues
 

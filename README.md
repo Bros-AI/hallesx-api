@@ -10,6 +10,14 @@ Les deux sont gratuits et ne demandent ni compte ni clé. Ce dépôt ne contient
 - [docs/api-v1.md](docs/api-v1.md) : chaque endpoint REST, ses paramètres, ses champs et ses erreurs.
 - [docs/mcp.md](docs/mcp.md) : le transport, les 10 outils, leurs schémas d'entrée et des exemples d'appels.
 - [examples/](examples/) : scripts Node.js et Python sans dépendance.
+- [skills/hallesx/SKILL.md](skills/hallesx/SKILL.md) : compétence d'agent, qui dit à un agent de code quand et comment appeler HallesX.
+
+Fichiers lisibles par les machines, servis par le site et produits à partir des mêmes définitions que les services :
+
+- `https://hallesx.com/openapi.json` : description OpenAPI 3.1 de l'API REST ;
+- `https://hallesx.com/llms-full.txt` : notice complète pour assistants (connexion, outils, endpoints, limites) ;
+- `https://hallesx.com/llms.txt` : plan du site pour assistants ;
+- `https://hallesx.com/.well-known/ai-plugin.json` : manifeste à l'ancien format, pour les catalogues d'outils qui le lisent encore.
 
 Les exemples de réponses de ce dépôt ont été relevés le 11 décembre 2026 ; les prix changent à chaque séance.
 
@@ -18,7 +26,7 @@ Les exemples de réponses de ce dépôt ont été relevés le 11 décembre 2026 
 HallesX publie en français les prix de gros des produits frais en France (fruits, légumes, marée, viandes) et un annuaire des producteurs.
 
 - **Prix officiels** : ils proviennent du Réseau des nouvelles des marchés (RNM) de FranceAgriMer. Une cotation est un prix observé pour un libellé précis (variété, origine, catégorie, calibre, emballage), sur un marché et à une date de séance. Ce n'est pas un tarif.
-- **Prix indicatifs** : lorsqu'aucune série officielle ne correspond à un produit du catalogue HallesX, le prix est signalé comme tel (`"indicatif"` dans l'API REST, `"sans_cotation"` avec un prix `null` dans le serveur MCP). Ce n'est pas une cotation.
+- **Prix indicatifs** : lorsqu'aucune série officielle ne correspond à un produit du catalogue HallesX, le prix est signalé comme tel (`"indicatif"` dans l'API REST, `"sans_cotation"` dans le serveur MCP) et vaut `null`. Ce n'est pas une cotation.
 - **Annuaire** : les opérateurs bio viennent du registre public de l'Agence Bio (data.gouv.fr). Le serveur MCP s'appuie aussi sur le registre des exploitations certifiées HVE et sur le registre des acheteurs de la restauration collective (data.gouv.fr).
 - **Marchés de gros** : HallesX n'est pas partenaire des marchés d'intérêt national (MIN). Il réutilise les mercuriales officielles publiées pour ces marchés.
 - Le site affiche aussi des contenus de démonstration (fermes fictives, stocks, offres). Ces services ne les servent pas.
@@ -31,7 +39,7 @@ HallesX publie en français les prix de gros des produits frais en France (fruit
 | Adresse | `https://hallesx.com/api/v1/…` | `https://hallesx.com/api/mcp` |
 | Protocole | HTTP `GET`, JSON | JSON-RPC 2.0 par `POST`, transport « Streamable HTTP » sans session |
 | Contenu | cours des produits, relevés par marché, mercuriales, marchés suivis, annuaire bio, marchés de gros, graphe | prix officiels, mercuriales, producteurs bio, fournisseurs EGalim, guides réglementaires, offres HallesX |
-| Produit sans série officielle | `price_status: "indicatif"`, un prix indicatif est renvoyé | `price_status: "sans_cotation"`, `price_eur: null` |
+| Produit sans série officielle | `price_status: "indicatif"`, `price: null` | `price_status: "sans_cotation"`, `price_eur: null` |
 | Compte, clé | aucun | aucun |
 | CORS | `Access-Control-Allow-Origin: *` | `Access-Control-Allow-Origin: *` |
 
@@ -176,7 +184,7 @@ Pour un client qui accepte un serveur MCP distant par HTTP, la configuration tie
 - **Statut du prix** :
   - `officiel` : la dernière séance de la série de référence date de moins de 21 jours ;
   - `ancien` : le dernier relevé officiel est plus ancien (produit hors saison, relevé interrompu) ; le prix est le dernier connu, à citer avec sa date ;
-  - `indicatif` (REST) / `sans_cotation` (MCP) : aucune série officielle. L'API REST renvoie quand même une valeur calculée par HallesX, qui n'est pas une cotation ; le serveur MCP renvoie `null`.
+  - `indicatif` (REST) / `sans_cotation` (MCP) : aucune série officielle. Les deux services renvoient un prix `null`.
 - Les relevés **par marché** donnent, pour chaque marché, le libellé le plus proche du produit. Ces libellés diffèrent souvent (variété, origine, catégorie, calibre, emballage) : comparez ce qui est comparable avant de faire une moyenne.
 - Selon le serveur MCP, les prix sont exprimés par unité (le kg sauf mention contraire), hors TVA, au stade de gros.
 
@@ -257,11 +265,12 @@ Pour une question, une erreur dans cette documentation ou un comportement inatte
 
 This repository documents the two public, read-only data services of [HallesX](https://hallesx.com), a French site about wholesale prices of fresh produce and a directory of organic producers. Content and field values are in French.
 
-- **REST API**, `https://hallesx.com/api/v1`: `GET` only, JSON, no key, open CORS. Endpoints: `/products`, `/products/{slug}`, `/markets`, `/mercuriale/{marketSlug}`, `/producers` (no phone number, manager name, address or GPS position), `/halles`, `/graph`, `/index` (price index, also at `/ipl`). See [docs/api-v1.md](docs/api-v1.md).
+- **REST API**, `https://hallesx.com/api/v1`: `GET` only, JSON, no key, open CORS. Endpoints: `/products`, `/products/{slug}`, `/markets`, `/mercuriale/{marketSlug}`, `/producers` (no phone number, manager name, address or GPS position), `/halles`, `/graph`, `/index` (price index, also at `/ipl`), `/outlook` (seasonal estimate). OpenAPI 3.1 description: `https://hallesx.com/openapi.json`. See [docs/api-v1.md](docs/api-v1.md).
 - **MCP server**, `https://hallesx.com/api/mcp`: Streamable HTTP transport, stateless, JSON-RPC 2.0 by `POST` (single message or batch of up to 20), JSON responses only, no SSE stream, no authentication. Ten read-only tools: `search_products`, `get_product_prices`, `list_markets`, `get_mercuriale`, `search_producers`, `list_productions`, `get_egalim_suppliers`, `search_guides`, `get_guide`, `get_offers`. Add it to Claude Code with `claude mcp add --transport http hallesx https://hallesx.com/api/mcp`. See [docs/mcp.md](docs/mcp.md).
-- **Prices**: official quotes come from the RNM (Réseau des nouvelles des marchés, FranceAgriMer). A quote is an observed price for an exact label on one market and session date, not a tariff. `price_status` is `officiel` (session less than 21 days old), `ancien` (older official session) or, when no official series matches, `indicatif` in the REST API (a value computed by HallesX, not a quote) and `sans_cotation` with a `null` price in the MCP server. HallesX is not a partner of the wholesale markets (MIN).
-- **Limits**: the MCP server allows 120 HTTP requests per minute per IP address (HTTP 429 with `Retry-After: 60` beyond that). The REST API applies no numeric quota in its code; please cache results and keep your request rate low.
+- **Prices**: official quotes come from the RNM (Réseau des nouvelles des marchés, FranceAgriMer). A quote is an observed price for an exact label on one market and session date, not a tariff. `price_status` is `officiel` (session less than 21 days old), `ancien` (older official session) or, when no official series matches, `indicatif` in the REST API and `sans_cotation` in the MCP server, both with a `null` price. HallesX is not a partner of the wholesale markets (MIN).
+- **Limits**: the MCP server allows 120 HTTP requests per minute per IP address (HTTP 429 with `Retry-After: 60` beyond that). The REST API applies the same limit (HTTP 429, body `{"error":"rate_limited","retry_after_seconds":60}`); please cache results.
 - **Licence**: the documentation and examples in this repository are MIT-licensed. The data served by hallesx.com is not covered by that licence; HallesX publishes no specific terms for these services (see hallesx.com). The site cites RNM / FranceAgriMer (Licence Ouverte), the Agence Bio register (data.gouv.fr), the HVE and public-buyer registers (data.gouv.fr) and OpenStreetMap (ODbL).
 - **Versioning**: REST is versioned in the path (`/api/v1`); the MCP server reports version `1.0.0` and accepts protocol versions `2025-06-18`, `2025-03-26` and `2024-11-05`. No deprecation policy is published.
+- **Agents**: an agent skill is in [skills/hallesx/SKILL.md](skills/hallesx/SKILL.md); everything an assistant needs is in `https://hallesx.com/llms-full.txt`.
 - **Examples**: `examples/node/rest.mjs`, `examples/python/rest.py`, `examples/node/mcp-client.mjs` (no dependencies).
 - **Contact**: open an issue on this repository.
