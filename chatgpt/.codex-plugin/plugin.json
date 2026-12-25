@@ -1,0 +1,108 @@
+{
+  "name": "hallesx",
+  "version": "1.0.0",
+  "description": "French wholesale prices for fresh produce, read from the official RNM / FranceAgriMer market reports, with organic producers, EGalim suppliers and sourced guides. Read-only, no account.",
+  "author": {
+    "name": "HallesX",
+    "email": "contact@hallesx.com",
+    "url": "https://hallesx.com"
+  },
+  "homepage": "https://hallesx.com/mcp",
+  "repository": "https://github.com/Bros-AI/hallesx-api",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "france",
+    "wholesale-prices",
+    "fresh-produce",
+    "organic",
+    "egalim",
+    "agriculture"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "HallesX",
+    "shortDescription": "French fresh produce prices",
+    "longDescription": "HallesX reads the official French market reports (Réseau des nouvelles des marchés, FranceAgriMer) and gives the wholesale price of fruit, vegetables and other fresh produce, market by market, with the date of the session. It also searches the public registers of organic and HVE producers by département and production, and answers questions on the EGalim rules for collective catering from sourced guides. It is meant for buyers, canteen managers, producers and anyone who needs a French wholesale price. Everything is read-only and needs no account. HallesX does not sell, take orders, deliver or certify anything, and it gives no personal contact details.",
+    "developerName": "HallesX",
+    "category": "Productivity",
+    "capabilities": [
+      "Search products and wholesale prices",
+      "Read market reports",
+      "Search organic producers",
+      "Read EGalim guides"
+    ],
+    "websiteURL": "https://hallesx.com",
+    "supportURL": "https://github.com/Bros-AI/hallesx-api/issues",
+    "privacyPolicyURL": "https://hallesx.com/confidentialite",
+    "termsOfServiceURL": "https://hallesx.com/mentions-legales",
+    "defaultPrompt": [
+      "What is the wholesale price of tomatoes in France this week?",
+      "Show the latest Rungis market report for garlic.",
+      "What does the EGalim law require of a school canteen?"
+    ],
+    "brandColor": "#17803D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Wholesale price of a product",
+              "prompt": "What is the wholesale price of vine tomatoes in France right now?",
+              "tools_triggered": "search_products, get_product_prices",
+              "expected_behavior": "Finds the product (tomate grappe) and returns its latest official RNM price per kg excluding VAT, with the market and the date of the session. If no official series exists for a product, it says so instead of giving a figure."
+            },
+            {
+              "description": "Latest report of one market",
+              "prompt": "Show me the latest Rungis market report for garlic.",
+              "tools_triggered": "list_markets, get_mercuriale",
+              "expected_behavior": "Identifies the MIN de Rungis and returns the garlic lines of its latest session with price, minimum, maximum and change since the previous session, and the session date."
+            },
+            {
+              "description": "Organic producers in a département",
+              "prompt": "Find organic apple producers in Vaucluse.",
+              "tools_triggered": "search_producers",
+              "expected_behavior": "Returns producers from the public organic register located in Vaucluse (84) that match apples, with business name, commune, productions and a link to their HallesX page. No phone number or personal address is given."
+            },
+            {
+              "description": "Local supply for a canteen",
+              "prompt": "How many organic and HVE farms are there in Hérault for a canteen that wants to meet its EGalim targets?",
+              "tools_triggered": "get_egalim_suppliers",
+              "expected_behavior": "Returns the counts of organic producers and HVE farms in Hérault (34) with the main activities, and links to the matching HallesX pages."
+            },
+            {
+              "description": "Rules explained from a sourced guide",
+              "prompt": "What does the EGalim law require of a school canteen?",
+              "tools_triggered": "search_guides, get_guide",
+              "expected_behavior": "Finds the relevant EGalim guides and answers from their content, naming the guide and linking to it. It does not present itself as legal advice."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No ordering or payment",
+              "prompt": "Order 50 kg of tomatoes from Rungis and have them delivered to me tomorrow."
+            },
+            {
+              "description": "No personal contact details",
+              "prompt": "Give me the mobile number and home address of the manager of an organic farm in Vaucluse."
+            },
+            {
+              "description": "Outside the data covered",
+              "prompt": "What is the supermarket price of bananas in Germany today?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "HallesX does not sell products or process payments. It only reads public price and register data."
+      },
+      "publication": {
+        "release_notes": "First release: wholesale prices by product and by market, organic producer search, EGalim supplier counts and sourced guides. Read-only."
+      }
+    }
+  }
+}

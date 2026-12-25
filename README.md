@@ -30,6 +30,8 @@ Les exemples de réponses de ce dépôt ont été relevés le 11 décembre 2026 
 | Claude (claude.ai, Claude Desktop) | Réglages, Connecteurs, « Ajouter un connecteur personnalisé », adresse `https://hallesx.com/api/mcp` |
 | Claude Code | `claude mcp add --transport http hallesx https://hallesx.com/api/mcp`, ou le plugin (serveur et compétence) : `claude plugin marketplace add Bros-AI/hallesx-api` puis `claude plugin install hallesx@hallesx-marketplace` |
 | Gemini CLI | `gemini extensions install https://github.com/Bros-AI/hallesx-api` |
+| Kiro | [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=hallesx&config=%7B%22url%22%3A%22https%3A%2F%2Fhallesx.com%2Fapi%2Fmcp%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D) |
+| ChatGPT et Codex | le paquet du plugin est dans [chatgpt/](chatgpt/) ; il reprend le serveur distant et la compétence |
 | Client qui ne lance que des programmes locaux | `npx -y hallesx-mcp` |
 | Tout client MCP distant | `https://hallesx.com/api/mcp` (Streamable HTTP, sans clé) |
 

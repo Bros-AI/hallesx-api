@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "hallesx": {
+      "url": "https://hallesx.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
