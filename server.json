@@ -3,7 +3,7 @@
   "name": "io.github.Bros-AI/hallesx",
   "title": "HallesX",
   "description": "French wholesale prices for fresh produce, organic producers and EGalim guides. Read-only.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://hallesx.com/mcp",
   "repository": {
     "url": "https://github.com/Bros-AI/hallesx-api",
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "hallesx-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": {
         "type": "stdio"
       }
