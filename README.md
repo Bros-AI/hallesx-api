@@ -10,6 +10,8 @@ Les deux sont gratuits et ne demandent ni compte ni clé. Ce dépôt ne contient
 - [docs/api-v1.md](docs/api-v1.md) : chaque endpoint REST, ses paramètres, ses champs et ses erreurs.
 - [docs/mcp.md](docs/mcp.md) : le transport, les 10 outils, leurs schémas d'entrée et des exemples d'appels.
 - [examples/](examples/) : scripts Node.js et Python sans dépendance.
+- [packages/hallesx-mcp](packages/hallesx-mcp) : le paquet npm [`hallesx-mcp`](https://www.npmjs.com/package/hallesx-mcp), une passerelle locale (stdio) vers le serveur MCP pour les assistants qui ne lancent que des programmes locaux : `npx -y hallesx-mcp`.
+- Le serveur est inscrit au registre MCP officiel sous le nom `io.github.Bros-AI/hallesx`.
 - [skills/hallesx/SKILL.md](skills/hallesx/SKILL.md) : compétence d'agent, qui dit à un agent de code quand et comment appeler HallesX.
 
 Fichiers lisibles par les machines, servis par le site et produits à partir des mêmes définitions que les services :

@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      id-token: write # npm provenance: links the published file to this repository and run
+      id-token: write # trusted publishing and provenance
     defaults:
       run:
         working-directory: packages/hallesx-mcp
@@ -23,6 +23,5 @@ jobs:
         run: |
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node index.mjs | grep -q '"search_products"'
       - name: Publish
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # no token: npm trusts this workflow of this repository (trusted publishing, OIDC)
+        run: npm publish --access public
