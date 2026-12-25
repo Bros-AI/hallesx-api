@@ -18,4 +18,5 @@ The program forwards each request to that address and prints the answer. It stor
 
 - Tools, arguments and limits: https://hallesx.com/llms-full.txt
 - Documentation: https://github.com/Bros-AI/hallesx-api
+- Official MCP registry name: `io.github.Bros-AI/hallesx`
 - Limit: 120 calls a minute.
