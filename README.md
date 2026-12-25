@@ -287,4 +287,5 @@ This repository documents the two public, read-only data services of [HallesX](h
 - **Versioning**: REST is versioned in the path (`/api/v1`); the MCP server reports version `1.0.0` and accepts protocol versions `2025-06-18`, `2025-03-26` and `2024-11-05`. No deprecation policy is published.
 - **Agents**: an agent skill is in [skills/hallesx/SKILL.md](skills/hallesx/SKILL.md); everything an assistant needs is in `https://hallesx.com/llms-full.txt`.
 - **Examples**: `examples/node/rest.mjs`, `examples/python/rest.py`, `examples/node/mcp-client.mjs` (no dependencies).
-- **Contact**: open an issue on this repository.
+- **Support**: open an [issue](https://github.com/Bros-AI/hallesx-api/issues) on this repository, or write to contact@hallesx.com.
+- **Privacy policy**: https://hallesx.com/confidentialite. The services need no account; legal notice at https://hallesx.com/mentions-legales.
