@@ -1,5 +1,6 @@
 {
   "name": "hallesx",
+  "displayName": "HallesX",
   "version": "1.0.0",
   "description": "French wholesale prices for fresh produce (official RNM / FranceAgriMer market reports), organic producers, EGalim suppliers and sourced guides. Read-only remote MCP server and a skill, open to all.",
   "author": {
@@ -19,5 +20,8 @@
     "agriculture"
   ],
   "privacyPolicyUrl": "https://hallesx.com/confidentialite",
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://hallesx.com/mcp",
+  "supportUrl": "https://github.com/Bros-AI/hallesx-api/issues",
+  "termsOfServiceUrl": "https://hallesx.com/mentions-legales"
 }
