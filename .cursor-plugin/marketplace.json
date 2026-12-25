@@ -1,0 +1,18 @@
+{
+  "name": "hallesx",
+  "owner": {
+    "name": "HallesX",
+    "email": "contact@hallesx.com"
+  },
+  "metadata": {
+    "description": "HallesX: French wholesale prices for fresh produce, organic producers and EGalim guides, as a read-only MCP server and a skill.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "hallesx",
+      "source": "./cursor",
+      "description": "French wholesale prices for fresh produce, organic producers, EGalim suppliers and sourced guides. Read-only, no account."
+    }
+  ]
+}
