@@ -23,6 +23,16 @@ Fichiers lisibles par les machines, servis par le site et produits à partir des
 
 Les exemples de réponses de ce dépôt ont été relevés le 11 décembre 2026 ; les prix changent à chaque séance.
 
+## Installer dans un assistant
+
+| Assistant | Comment |
+|---|---|
+| Claude (claude.ai, Claude Desktop) | Réglages, Connecteurs, « Ajouter un connecteur personnalisé », adresse `https://hallesx.com/api/mcp` |
+| Claude Code | `claude mcp add --transport http hallesx https://hallesx.com/api/mcp`, ou le plugin (serveur et compétence) : `claude plugin marketplace add Bros-AI/hallesx-api` puis `claude plugin install hallesx@hallesx-marketplace` |
+| Gemini CLI | `gemini extensions install https://github.com/Bros-AI/hallesx-api` |
+| Client qui ne lance que des programmes locaux | `npx -y hallesx-mcp` |
+| Tout client MCP distant | `https://hallesx.com/api/mcp` (Streamable HTTP, sans clé) |
+
 ## HallesX en bref
 
 HallesX publie en français les prix de gros des produits frais en France (fruits, légumes, marée, viandes) et un annuaire des producteurs.

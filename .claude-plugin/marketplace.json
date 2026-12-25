@@ -1,0 +1,11 @@
+{
+  "name": "hallesx-marketplace",
+  "owner": { "name": "HallesX", "url": "https://hallesx.com" },
+  "plugins": [
+    {
+      "name": "hallesx",
+      "source": "./",
+      "description": "French wholesale prices for fresh produce, organic producers, EGalim suppliers and sourced guides. Read-only, no key."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hallesx": {
+      "type": "http",
+      "url": "https://hallesx.com/api/mcp"
+    }
+  }
+}

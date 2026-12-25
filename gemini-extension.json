@@ -1,0 +1,11 @@
+{
+  "name": "hallesx",
+  "version": "1.0.0",
+  "description": "French wholesale prices for fresh produce (official RNM / FranceAgriMer market reports), organic producers, EGalim suppliers and sourced guides. Read-only, no key.",
+  "mcpServers": {
+    "hallesx": {
+      "httpUrl": "https://hallesx.com/api/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
