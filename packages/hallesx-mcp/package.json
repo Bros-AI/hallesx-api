@@ -1,0 +1,14 @@
+{
+  "name": "hallesx-mcp",
+  "version": "1.0.0",
+  "description": "Local (stdio) access to the public HallesX MCP server: French wholesale prices for fresh produce, organic producers, EGalim guides. Read-only, no key.",
+  "mcpName": "io.github.Bros-AI/hallesx",
+  "type": "module",
+  "bin": { "hallesx-mcp": "index.mjs" },
+  "files": ["index.mjs", "README.md"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "homepage": "https://hallesx.com/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/Bros-AI/hallesx-api.git", "directory": "packages/hallesx-mcp" },
+  "keywords": ["mcp", "model-context-protocol", "hallesx", "prix-de-gros", "mercuriale", "rnm", "agriculture", "bio", "egalim", "france"]
+}

@@ -1,0 +1,28 @@
+name: Publish hallesx-mcp to npm
+
+# Publishes packages/hallesx-mcp. Started by hand, after the version in its package.json was raised.
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm provenance: links the published file to this repository and run
+    defaults:
+      run:
+        working-directory: packages/hallesx-mcp
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "lts/*"
+          registry-url: "https://registry.npmjs.org"
+      - name: Check the bridge against the live server
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node index.mjs | grep -q '"search_products"'
+      - name: Publish
+        run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
