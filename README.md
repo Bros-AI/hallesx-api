@@ -1,5 +1,7 @@
 # hallesx-api
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bros-ai-hallesx-api-b8a94f99/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bros-ai-hallesx-api-b8a94f99)
+
 Documentation et exemples pour les deux services de données publics de [HallesX](https://hallesx.com) :
 
 - l'**API REST** `https://hallesx.com/api/v1`, en lecture seule (requêtes `GET`, réponses JSON) ;
